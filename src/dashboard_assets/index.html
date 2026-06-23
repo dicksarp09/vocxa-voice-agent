@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Gert_ti Collection Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">G</span>
+        <span>GERT_TI CLIENT PORTAL</span>
+      </div>
+      <button class="nav active" data-view="analytics">Overview</button>
+      <button class="nav" data-view="conversations">Conversations</button>
+      <button class="nav" data-view="faq">FAQ Insights</button>
+      <button class="nav" data-view="escalations">Escalations</button>
+      <button class="nav" data-view="revenue">Revenue Insights</button>
+      <button class="nav" data-view="intent">Customer Intent</button>
+      <button class="nav" data-view="customers">All Customers</button>
+    </aside>
+
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1 id="viewTitle">Analytics</h1>
+          <p id="viewSubtitle">Track customer calls, requests, and follow-up work.</p>
+        </div>
+        <div class="toolbar">
+          <span id="syncStatus">Loading Google Sheets</span>
+          <button id="refreshButton">Refresh</button>
+        </div>
+      </header>
+
+      <section class="view active" id="analytics">
+        <div class="metric-grid">
+          <article class="metric">
+            <span>Total Calls</span>
+            <strong id="totalCalls">0</strong>
+            <em>Logged by voice agent</em>
+          </article>
+          <article class="metric">
+            <span>Answered Successfully</span>
+            <strong id="successRate">0%</strong>
+            <em>Resolved or captured</em>
+          </article>
+          <article class="metric">
+            <span>Needs Follow-up</span>
+            <strong id="needsFollowup">0</strong>
+            <em>Owner action needed</em>
+          </article>
+          <article class="metric">
+            <span>Unique Customers</span>
+            <strong id="uniqueCustomers">0</strong>
+            <em>Distinct caller refs</em>
+          </article>
+        </div>
+        <div class="grid two">
+          <article class="panel">
+            <h2>Total Calls Over Time</h2>
+            <div class="chart" id="callsTrend"></div>
+          </article>
+          <article class="panel">
+            <h2>Calls By Product</h2>
+            <div class="split-chart">
+              <div class="donut" id="categoryDonut"></div>
+              <div class="legend" id="categoryLegend"></div>
+            </div>
+          </article>
+          <article class="panel">
+            <h2>Request Types</h2>
+            <div class="bars" id="requestBars"></div>
+          </article>
+          <article class="panel">
+            <h2>Call Status</h2>
+            <div class="bars" id="statusBars"></div>
+          </article>
+          <article class="panel">
+            <h2>Calls By Day</h2>
+            <div class="bars" id="dayBars"></div>
+          </article>
+          <article class="panel">
+            <h2>Calls By Hour</h2>
+            <div class="bars" id="hourBars"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="conversations">
+        <article class="panel full">
+          <div class="panel-head">
+            <h2>Conversations</h2>
+            <input id="conversationSearch" placeholder="Search caller, request, product" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Day</th>
+                  <th>Hour</th>
+                  <th>Time</th>
+                  <th>Customer</th>
+                  <th>Reference</th>
+                  <th>Type</th>
+                  <th>Product</th>
+                  <th>Status</th>
+                  <th>Summary</th>
+                </tr>
+              </thead>
+              <tbody id="conversationRows"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="faq">
+        <div class="grid two">
+          <article class="panel">
+            <h2>Top Customer Questions</h2>
+            <div class="rank-list" id="faqRows"></div>
+          </article>
+          <article class="panel">
+            <h2>FAQ Performance Over Time</h2>
+            <div class="chart" id="faqTrend"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="escalations">
+        <div class="metric-grid">
+          <article class="metric"><span>Total Escalations</span><strong id="escalationCount">0</strong><em>Needs owner follow-up</em></article>
+          <article class="metric"><span>Pending Review</span><strong id="pendingReview">0</strong><em>Marked follow-up yes</em></article>
+        </div>
+        <article class="panel full">
+          <h2>Escalation Queue</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Customer</th><th>Product</th><th>Request</th><th>Summary</th><th>Status</th></tr></thead>
+              <tbody id="escalationRows"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="view" id="revenue">
+        <div class="metric-grid">
+          <article class="metric"><span>Purchase Intent</span><strong id="purchaseIntent">0</strong><em>Potential orders</em></article>
+          <article class="metric"><span>Bag Requests</span><strong id="bagRequests">0</strong><em>Purchase intent</em></article>
+          <article class="metric"><span>Shoe Requests</span><strong id="shoeRequests">0</strong><em>Purchase intent</em></article>
+        </div>
+        <div class="grid two">
+          <article class="panel"><h2>Revenue Opportunities</h2><div class="bars" id="revenueBars"></div></article>
+          <article class="panel"><h2>Note</h2><p id="revenueNote" class="note"></p></article>
+        </div>
+      </section>
+
+      <section class="view" id="intent">
+        <div class="grid two">
+          <article class="panel">
+            <h2>Intent Distribution</h2>
+            <div class="split-chart">
+              <div class="donut" id="intentDonut"></div>
+              <div class="legend" id="intentLegend"></div>
+            </div>
+          </article>
+          <article class="panel">
+            <h2>Intent By Product</h2>
+            <div class="bars" id="intentBars"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="customers">
+        <article class="panel full">
+          <div class="panel-head">
+            <h2>All Customers</h2>
+            <input id="customerSearch" placeholder="Search customers" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Reference</th>
+                  <th>Calls</th>
+                  <th>Product</th>
+                  <th>Intent</th>
+                  <th>Follow-up</th>
+                  <th>Last Date</th>
+                  <th>Last Day</th>
+                  <th>Last Hour</th>
+                  <th>Last Request</th>
+                </tr>
+              </thead>
+              <tbody id="customerRows"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

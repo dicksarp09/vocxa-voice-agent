@@ -106,6 +106,28 @@ Set up the environment by copying `.env.example` to `.env.local` and filling in 
 
 For Google Sheets, share the spreadsheet with the service account email so it has edit access.
 
+## Dashboard
+
+The dashboard reads the same Google Sheet that the agent writes to. The automatic flow is:
+
+Agent conversation -> `log_customer_request` tool -> Google Sheets row -> dashboard API -> browser refresh.
+
+The dashboard browser polls `/api/dashboard` every 20 seconds, so new rows from the voice agent appear without manual export.
+
+Run it locally:
+
+```console
+uv run gerti-dashboard
+```
+
+Then open:
+
+```console
+http://127.0.0.1:8765
+```
+
+The dashboard includes analytics, conversations, FAQ insights, escalations, revenue intent, customer intent, and all customers.
+
 ## Run the agent
 
 Before your first run, you must download certain models such as [Silero VAD](https://docs.livekit.io/agents/logic/turns/vad/) and the [LiveKit turn detector](https://docs.livekit.io/agents/logic/turns/turn-detector/):
